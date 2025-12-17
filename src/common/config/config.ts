@@ -7,4 +7,5 @@ export const ENV = {
     HOST: process.env.HOST,
     DB_URL: process.env.DB_URL,
     TOKEN_KEY: process.env.TOKEN_KEY,
+    BOT_TOKEN: process.env.BOT_TOKEN,
 }

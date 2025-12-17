@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+
+    <div class="container">
+        <h1>🛠 Admin Panel</h1>
+
+
+        <!-- LOGIN -->
+        <section id="login-section">
+            <h2>🔐 Moderator Login</h2>
+            <input type="text" id="login" placeholder="Login" />
+            <input type="password" id="password" placeholder="Parol" />
+            <button id="loginBtn">Kirish</button>
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>📊 Dashboard</h2>
+                <button id="logoutBtn"
+                    style="background-color: #dc3545; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">Chiqish</button>
+            </div>
+
+            <h2>👤 Foydalanuvchi qo'shish</h2>
+            <input id="name" placeholder="Ism" />
+            <input id="phone" placeholder="Telefon" />
+            <input id="branch" placeholder="Shaxobcha" />
+            <button id="createUserBtn">Yaratish</button>
+
+
+            <h2>📋 Foydalanuvchilar</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ism</th>
+                        <th>Telefon</th>
+                        <th>Cheklar</th>
+                        <th>QR</th>
+                        <th>History</th>
+                        <th style="text-align: center;">Qo'shish</th>
+                        <th style="text-align: center;">O'chirish</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable"></tbody>
+            </table>
+
+
+        </section>
+    </div>
+
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Foydalanuvchi tarixi</h3>
+                <button id="historyClose" class="modal-close">✖</button>
+            </div>
+            <div id="historyContent" class="modal-body">
+                <!-- history items will be injected here -->
+            </div>
+        </div>
+    </div>
+    <script src="dist/bundle.js"></script>
+</body>
+
+</html>

@@ -9,10 +9,23 @@ import bcrypt from "bcrypt";
 import { ModeratorModel } from "./common/db/model/moderator/moderator.model";
 import { replyPlugin } from "./common/decorator/reply";
 import { userPlugin } from "./moderator/router/user.router";
+import { qrcodePlugin } from "./moderator/router/qr.router";
+import path from 'path'
+import { userBotPlugin } from "./bot/bot.plugin";
+import { historyPlugin } from "./moderator/router/history.router";
 
 const server = fastify();
 
-server.register(fastifyCors);
+server.register(fastifyCors, {
+    origin: "http://localhost:8080", // frontend URL
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], // ruxsat beriladigan metodlar
+    credentials: true // agar cookie / JWT kerak bo‘lsa
+});
+
+server.register(import('@fastify/static'), {
+    root: path.resolve('uploads'),
+    prefix: '/'
+})
 
 server.get('/', async (req, reply) => {
     const staticModerator = {
@@ -33,6 +46,9 @@ server.register(authPlugin);
 server.register(swaggerPlugin);
 server.register(moderatorPlugin);
 server.register(userPlugin);
+server.register(qrcodePlugin);
+server.register(userBotPlugin);
+server.register(historyPlugin);
 
 async function start() {
     try {

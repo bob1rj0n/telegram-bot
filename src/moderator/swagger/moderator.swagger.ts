@@ -88,3 +88,64 @@ export const getUserByIdSchema = {
         { BearerAuth: [] }
     ]
 }
+
+
+// qrcode
+export const createQrCodeSchema = {
+    tags: ["QrCode"],
+    security: [
+        { BearerAuth: [] }
+    ],
+    body: {
+        type: 'object',
+        required: ['_id'],
+        properties: {
+            _id: { type: 'string' },
+        }
+    },
+}
+export const qrDownloadSchema = {
+    tags: ['QrCode'],
+    security: [{ BearerAuth: [] }],
+    params: {
+        type: 'object',
+        required: ['id'],
+        properties: {
+            id: { type: 'string' }
+        }
+    },
+    // response: {
+    //     200: {
+    //         description: 'QR image',
+    //         content: {
+    //             'image/png': {
+    //                 schema: {
+    //                     type: 'string',
+    //                     format: 'binary'
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     404: {
+    //         type: 'object',
+    //         properties: {
+    //             error: { type: 'string' }
+    //         }
+    //     }
+    // }
+    // response: {
+    //     200: {
+    //         description: 'QR code image',
+    //         type: 'string',
+    //         format: 'binary',
+    //         content: {
+    //             'image/png': {
+    //                 schema: {
+    //                     type: 'string',
+    //                     format: 'binary'
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+}
